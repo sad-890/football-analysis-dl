@@ -1,8 +1,8 @@
-"""
-Member 6 — Evaluation & Prediction
-Loads the trained CNN model (Member 5), evaluates it on the Test DataLoader (Member 3),
-computes accuracy & confusion matrix, and provides single-image prediction.
-"""
+\
+\
+\
+\
+
 
 import importlib
 import json

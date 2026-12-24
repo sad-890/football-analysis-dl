@@ -1,8 +1,8 @@
-"""
-Member 5 — Model Training
-Imports DataLoaders (Member 3) and FootballSceneCNN (Member 4),
-trains the CNN using CrossEntropyLoss and Adam, saves weights and loss/acc curves.
-"""
+\
+\
+\
+\
+
 
 import importlib
 import json

@@ -1,7 +1,7 @@
-"""
-Stage 8: Match Statistics & Analysis (Distance Covered, Player Heatmaps, Events Summary)
-Uses cleaned Metrica Sports Tracking & Events CSVs (pitch: 105m x 68m).
-"""
+\
+\
+\
+
 
 import json
 from pathlib import Path
@@ -21,7 +21,7 @@ PITCH_WIDTH_M = 68.0
 
 
 def compute_player_distances(tracking_df: pd.DataFrame, team_prefix: str) -> pd.DataFrame:
-    """Compute total distance covered (in meters and km) for each player."""
+
     x_cols = [c for c in tracking_df.columns if c.startswith(f"{team_prefix}_") and c.endswith("_X")]
     records = []
 
@@ -35,7 +35,7 @@ def compute_player_distances(tracking_df: pd.DataFrame, team_prefix: str) -> pd.
         dy = np.diff(y_m)
         step_dist = np.sqrt(dx**2 + dy**2)
 
-        # Filter out NaNs and unrealistic single-frame teleport jumps (> 1.5m per 0.04s)
+
         valid = (~np.isnan(step_dist)) & (step_dist < 1.5)
         total_m = float(np.sum(step_dist[valid]))
         minutes_played = float(np.sum(~np.isnan(x_m)) / (25.0 * 60.0))
@@ -55,12 +55,12 @@ def compute_player_distances(tracking_df: pd.DataFrame, team_prefix: str) -> pd.
 
 
 def draw_pitch(ax):
-    """Draw a clean 105m x 68m football pitch outline."""
+
     ax.plot([0, 105, 105, 0, 0], [0, 0, 68, 68, 0], color="white", lw=1.5)
     ax.plot([52.5, 52.5], [0, 68], color="white", lw=1.2)
     center_circle = plt.Circle((52.5, 34), 9.15, color="white", fill=False, lw=1.2)
     ax.add_patch(center_circle)
-    # Penalty areas
+
     ax.plot([0, 16.5, 16.5, 0], [13.84, 13.84, 54.16, 54.16], color="white", lw=1.2)
     ax.plot([105, 88.5, 88.5, 105], [13.84, 13.84, 54.16, 54.16], color="white", lw=1.2)
     ax.set_xlim(0, 105)
@@ -95,7 +95,7 @@ def main():
     away_df = pd.read_csv(METRICA_DIR / "game1_tracking_away_clean.csv")
     events_df = pd.read_csv(METRICA_DIR / "game1_events_clean.csv")
 
-    # 1. Distance Covered
+
     home_dist = compute_player_distances(home_df, "Home")
     away_dist = compute_player_distances(away_df, "Away")
     all_dist = pd.concat([home_dist, away_dist], ignore_index=True).sort_values("Distance_km", ascending=False)
@@ -115,13 +115,13 @@ def main():
     plt.savefig(OUT_DIR / "top10_distance_covered.png", dpi=150)
     plt.close()
 
-    # 2. Player Heatmaps (top Home player & top Away player)
+
     top_home_player = home_dist.iloc[0]["Player"]
     top_away_player = away_dist.iloc[0]["Player"]
     plot_player_heatmap(home_df, top_home_player, OUT_DIR / f"heatmap_{top_home_player}.png")
     plot_player_heatmap(away_df, top_away_player, OUT_DIR / f"heatmap_{top_away_player}.png")
 
-    # 3. Events Statistics
+
     event_counts = events_df.groupby(["Team", "Type"]).size().unstack(fill_value=0)
     event_counts.to_csv(OUT_DIR / "game1_events_by_team.csv")
 

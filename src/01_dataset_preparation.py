@@ -1,7 +1,7 @@
-"""
-Member 1 (Said Elabd) — Dataset Preparation
-Runs Metrica Sports tracking/events cleaning and football image organization.
-"""
+\
+\
+\
+
 
 import subprocess
 import sys

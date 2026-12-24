@@ -1,8 +1,8 @@
-"""
-Stage 2: Frame Extraction from Match Video using OpenCV.
-Usage:
-    python extract_frames.py --video path/to/match.mp4 --out ../video_data/extracted_frames --every 25
-"""
+\
+\
+\
+\
+
 
 import argparse
 from pathlib import Path

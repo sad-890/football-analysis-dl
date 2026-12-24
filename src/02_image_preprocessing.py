@@ -1,15 +1,15 @@
-"""
-Member 2 — Image Preprocessing
-Defines the PyTorch torchvision.transforms.v2 preprocessing pipeline
-for football match images (Resize, ToImage, ToDtype, Normalize).
-"""
+\
+\
+\
+\
+
 
 import torch
 from torchvision.transforms import v2
 
 
 def get_transforms(image_size: tuple[int, int] = (128, 128)):
-    """Return the standard preprocessing transform for train/val/test images."""
+
     return v2.Compose([
         v2.ToImage(),
         v2.Resize(image_size),

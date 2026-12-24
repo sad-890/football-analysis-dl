@@ -1,7 +1,7 @@
-"""
-Football Analysis System — Interactive Streamlit Dashboard
-Fast-loading dark-mode sports analytics UI (lazy-loads PyTorch only on inference).
-"""
+\
+\
+\
+
 
 import json
 from pathlib import Path
@@ -25,7 +25,7 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# High-contrast dark sports-analytics theme
+
 st.markdown(
     """
     <style>
@@ -172,7 +172,7 @@ def load_reports():
 
 @st.cache_resource
 def load_cnn_model():
-    """Lazy-loads PyTorch and the trained CNN weights only when inference is requested."""
+
     import torch
     import torch.nn as nn
 
@@ -211,7 +211,7 @@ def load_cnn_model():
 
 @st.cache_resource
 def load_lstm_model():
-    """Lazy-loads the trained LSTM trajectory model."""
+
     import torch
     import torch.nn as nn
 
@@ -269,14 +269,13 @@ def predict_image(img: Image.Image):
     return classes[best_idx], {cls: float(p) for cls, p in zip(classes, probs)}
 
 
-# Load precomputed reports instantly (no training, no PyTorch import on startup)
 report, distances_df, events_team_df = load_reports()
 cnn_m = report["track_1_cnn_scene_classification"]
 lstm_m = report["track_2_lstm_trajectory_prediction"]
 stats_m = report["track_3_match_statistics"]
 top_p = stats_m["top_distance_player"]
 
-# Masthead
+
 st.markdown(
     """
     <div class="masthead">
@@ -291,7 +290,7 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Top real metrics strip
+
 st.markdown(
     f"""
     <div class="metric-row">

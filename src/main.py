@@ -1,7 +1,7 @@
-"""
-Final Football Analysis System — Unified Runner
-Runs the modular team pipeline end-to-end (Members 5, 6, 7, 8) and builds final_system_report.json.
-"""
+\
+\
+\
+
 
 import json
 import subprocess

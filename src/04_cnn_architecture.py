@@ -1,8 +1,8 @@
-"""
-Member 4 — CNN Architecture
-Defines the FootballSceneCNN model (Conv2d -> ReLU -> MaxPool2d -> Flatten -> Linear)
-matching the course section CNN architecture.
-"""
+\
+\
+\
+\
+
 
 import torch
 import torch.nn as nn
@@ -14,13 +14,13 @@ class FootballSceneCNN(nn.Module):
         self.features = nn.Sequential(
             nn.Conv2d(3, 16, kernel_size=3, padding=1),
             nn.ReLU(),
-            nn.MaxPool2d(2, 2),  # 128 -> 64
+            nn.MaxPool2d(2, 2),
             nn.Conv2d(16, 32, kernel_size=3, padding=1),
             nn.ReLU(),
-            nn.MaxPool2d(2, 2),  # 64 -> 32
+            nn.MaxPool2d(2, 2),
             nn.Conv2d(32, 64, kernel_size=3, padding=1),
             nn.ReLU(),
-            nn.MaxPool2d(2, 2),  # 32 -> 16
+            nn.MaxPool2d(2, 2),
         )
         self.classifier = nn.Sequential(
             nn.Flatten(),

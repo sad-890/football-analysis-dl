@@ -1,7 +1,7 @@
-"""
-Stage 7: RNN / LSTM Player Trajectory Prediction on Metrica Sports Tracking Data.
-Takes sequences of past (X, Y) positions and predicts the player's next (X, Y) position.
-"""
+\
+\
+\
+
 
 import json
 from pathlib import Path
@@ -42,7 +42,7 @@ class PlayerTrajectoryLSTM(nn.Module):
 
 
 def build_sequences(df: pd.DataFrame, seq_len: int = 10, step: int = 5):
-    """Build (X_seq, y_next) pairs per player without crossing player boundaries."""
+
     xs, ys = [], []
     for _, grp in df.groupby("Player"):
         coords = grp.sort_values("Frame")[["X", "Y"]].to_numpy(dtype=np.float32)
@@ -66,7 +66,7 @@ def main():
     X_all, y_all = build_sequences(df, seq_len=10, step=5)
     print(f"[LSTM] Built {len(X_all):,} sequences of shape {X_all.shape[1:]}")
 
-    # 80% Train / 20% Test split (chronological per dataset)
+
     split_idx = int(0.8 * len(X_all))
     X_train, X_test = X_all[:split_idx], X_all[split_idx:]
     y_train, y_test = y_all[:split_idx], y_all[split_idx:]
@@ -117,7 +117,7 @@ def main():
         if epoch in {1, 4, 8, 12}:
             print(f"  Epoch {epoch:02d}/{epochs} | Train MSE: {train_losses[-1]:.6f} | Test MSE: {test_losses[-1]:.6f}")
 
-    # Compute error in meters on Test Set
+
     model.eval()
     with torch.no_grad():
         preds = model(torch.from_numpy(X_test).to(device)).cpu().numpy()
@@ -130,7 +130,7 @@ def main():
     model_path = MODELS_DIR / "lstm_trajectory_model.pth"
     torch.save(model.state_dict(), model_path)
 
-    # Plot Loss Curve
+
     plt.figure(figsize=(6, 4))
     plt.plot(train_losses, label="Train MSE")
     plt.plot(test_losses, label="Test MSE")
@@ -143,7 +143,7 @@ def main():
     plt.savefig(OUT_DIR / "lstm_loss_curve.png", dpi=150)
     plt.close()
 
-    # Plot Sample Actual vs Predicted Trajectory (in meters)
+
     sample_n = 150
     actual_x = y_test[:sample_n, 0] * PITCH_LENGTH_M
     actual_y = y_test[:sample_n, 1] * PITCH_WIDTH_M

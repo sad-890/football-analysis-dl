@@ -1,8 +1,8 @@
-"""
-Member 3 — DataLoader & Splitting
-Loads the prepared football image dataset, splits it into Train (70%),
-Validation (15%), and Test (15%), and returns PyTorch DataLoaders.
-"""
+\
+\
+\
+\
+
 
 from pathlib import Path
 import importlib
@@ -10,7 +10,7 @@ import torch
 from torch.utils.data import DataLoader, random_split
 from torchvision import datasets
 
-# Import Member 2's preprocessing pipeline
+
 preprocessing = importlib.import_module("02_image_preprocessing")
 
 BASE_DIR = Path(__file__).resolve().parent.parent

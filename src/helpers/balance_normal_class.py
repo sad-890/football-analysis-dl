@@ -1,7 +1,7 @@
-"""
-Downloads 100 real football match frames into processed_data/images_dataset/Normal
-to balance the CNN classes, then rebuilds labels.csv.
-"""
+\
+\
+\
+
 
 import csv
 import json

@@ -1,10 +1,10 @@
-"""
-Dataset Preparation Script - Metrica Sports Tracking & Events
-Cleans raw Metrica CSV files (multi-row headers, missing values) into
-ready-to-use CSVs for:
-  - Track 7: RNN / LSTM / GRU (player trajectory sequences)
-  - Track 8: Match Statistics & Analysis (distance, heatmaps, events)
-"""
+\
+\
+\
+\
+\
+\
+
 
 import csv
 import os
@@ -16,14 +16,14 @@ OUT_DIR = BASE_DIR / "processed_data" / "metrica"
 
 
 def clean_tracking_csv(raw_path: Path, out_path: Path, team_prefix: str) -> dict:
-    """Fix Metrica's 3-row header into a single clean header row."""
+
     with raw_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.reader(f)
-        row0 = next(reader)  # Team names
-        row1 = next(reader)  # Jersey numbers
-        row2 = next(reader)  # Period, Frame, Time [s], PlayerXX, ..., Ball
+        row0 = next(reader)
+        row1 = next(reader)
+        row2 = next(reader)
 
-        # Build clean column names
+
         headers = ["Period", "Frame", "Time_s"]
         col_idx = 3
         while col_idx < len(row2):
@@ -54,7 +54,7 @@ def clean_tracking_csv(raw_path: Path, out_path: Path, team_prefix: str) -> dict
 
 
 def clean_events_csv(raw_path: Path, out_path: Path) -> dict:
-    """Clean Metrica raw events CSV with standardized column names."""
+
     out_path.parent.mkdir(parents=True, exist_ok=True)
     event_counts = {}
     row_count = 0
@@ -111,10 +111,10 @@ def clean_events_csv(raw_path: Path, out_path: Path) -> dict:
 def export_lstm_sample_trajectories(
     clean_tracking_path: Path, out_path: Path, max_frames: int = 25000
 ) -> dict:
-    """
-    Create a compact, NaN-free long-format CSV (Frame, Time_s, Player, X, Y)
-    so the RNN/LSTM/GRU teammate can build sequences directly.
-    """
+\
+\
+\
+
     rows_written = 0
     with clean_tracking_path.open("r", encoding="utf-8", newline="") as f, out_path.open(
         "w", encoding="utf-8", newline=""

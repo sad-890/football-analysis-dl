@@ -1,17 +1,17 @@
-"""
-Dataset Preparation Script - Football Match Images for CNN Classification
-Organizes downloaded football match frames into:
-  processed_data/images_dataset/
-    ├── Shot/
-    ├── Pass/
-    └── Normal/
-and writes processed_data/images_dataset/labels.csv for PyTorch Dataset/DataLoader.
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
 
-Class assignment uses the YOLO annotations (ball, goalkeeper, player, referee):
-  - Shot   : goalkeeper visible in frame (penalty-box / goal-mouth action)
-  - Pass   : ball visible in open play with players (no goalkeeper)
-  - Normal : general match scene / midfield buildup
-"""
 
 import csv
 import shutil
@@ -21,8 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_IMG_ROOT = BASE_DIR / "video_data" / "football_frames_raw" / "data"
 OUT_IMG_ROOT = BASE_DIR / "processed_data" / "images_dataset"
 
-# Standard Roboflow football-player-detection class IDs:
-# 0: ball, 1: goalkeeper, 2: player, 3: referee
+
 BALL_ID = 0
 GK_ID = 1
 
