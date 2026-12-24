@@ -209,6 +209,47 @@ def load_cnn_model():
     return model, classes
 
 
+@st.cache_resource
+def load_lstm_model():
+    """Lazy-loads the trained LSTM trajectory model."""
+    import torch
+    import torch.nn as nn
+
+    class PlayerTrajectoryLSTM(nn.Module):
+        def __init__(self, input_size: int = 2, hidden_size: int = 64, num_layers: int = 2):
+            super().__init__()
+            self.lstm = nn.LSTM(
+                input_size=input_size,
+                hidden_size=hidden_size,
+                num_layers=num_layers,
+                batch_first=True,
+                dropout=0.1,
+            )
+            self.fc = nn.Linear(hidden_size, 2)
+
+        def forward(self, x):
+            out, _ = self.lstm(x)
+            return self.fc(out[:, -1, :])
+
+    model = PlayerTrajectoryLSTM()
+    state = torch.load(MODELS_DIR / "lstm_trajectory_model.pth", map_location="cpu", weights_only=True)
+    model.load_state_dict(state)
+    model.eval()
+    return model
+
+
+def predict_next_position(coords_10x2):
+    import numpy as np
+    import torch
+
+    model = load_lstm_model()
+    arr = np.asarray(coords_10x2, dtype=np.float32)[-10:]
+    tensor = torch.from_numpy(arr).unsqueeze(0)
+    with torch.no_grad():
+        pred = model(tensor).squeeze(0).numpy()
+    return float(pred[0]), float(pred[1])
+
+
 def predict_image(img: Image.Image):
     import torch
     from torchvision.transforms import v2
@@ -279,8 +320,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-tab_overview, tab_cnn, tab_lstm, tab_stats = st.tabs(
-    ["Overview", "Scene classifier (CNN)", "Trajectory model (LSTM)", "Match statistics & heatmaps"]
+tab_cnn, tab_lstm, tab_stats, tab_overview = st.tabs(
+    ["Scene classifier (CNN)", "Trajectory model (LSTM)", "Match statistics & heatmaps", "Overview"]
 )
 
 with tab_overview:
@@ -346,8 +387,10 @@ with tab_cnn:
         st.image(active_img, caption=caption, use_container_width=True)
 
     with col_res:
-        run_btn = st.button("Classify selected frame", type="primary", use_container_width=True)
-        if run_btn:
+        should_run = (uploaded is not None) or st.button(
+            "Classify sample frame", type="primary", use_container_width=True
+        )
+        if should_run:
             with st.spinner("Running saved CNN model..."):
                 pred_label, probs = predict_image(active_img)
             st.markdown(
@@ -366,7 +409,7 @@ with tab_cnn:
             ).set_index("Class")
             st.bar_chart(prob_df, color="#2E9E5B")
         else:
-            st.info("Click 'Classify selected frame' to run live inference with the saved CNN weights.")
+            st.info("Upload any football match image above for automatic classification, or click 'Classify sample frame'.")
 
     st.divider()
     st.markdown('<div class="section-head">Training diagnostics</div>', unsafe_allow_html=True)
@@ -377,12 +420,49 @@ with tab_cnn:
         st.image(str(OUT_DIR / "cnn" / "cnn_confusion_matrix.png"), use_container_width=True)
 
 with tab_lstm:
-    st.markdown('<div class="section-head">Player trajectory forecasting (LSTM)</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-head">Live trajectory forecasting (LSTM)</div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="section-desc">Trained on 10-frame sliding windows of normalized (X, Y) coordinates from Metrica Sports Game 1.</div>',
+        '<div class="section-desc">Upload a CSV with X and Y columns (at least 10 normalized rows in [0, 1]) to predict the player\'s next position, or test with a sample sequence.</div>',
         unsafe_allow_html=True,
     )
 
+    l_in, l_out = st.columns([1.1, 1], gap="large")
+    with l_in:
+        csv_file = st.file_uploader("Upload player tracking CSV (columns: X, Y)", type=["csv"])
+        run_sample_lstm = st.button("Run on sample 10-frame sequence", type="primary")
+
+    with l_out:
+        coords_input = None
+        if csv_file is not None:
+            up_df = pd.read_csv(csv_file)
+            if {"X", "Y"}.issubset(up_df.columns) and len(up_df) >= 10:
+                coords_input = up_df[["X", "Y"]].dropna().tail(10).to_numpy()
+            else:
+                st.error("CSV must contain 'X' and 'Y' columns with at least 10 rows.")
+        elif run_sample_lstm:
+            coords_input = [
+                [0.42, 0.48], [0.43, 0.485], [0.44, 0.49], [0.45, 0.495], [0.46, 0.50],
+                [0.47, 0.505], [0.48, 0.51], [0.49, 0.515], [0.50, 0.52], [0.51, 0.525],
+            ]
+
+        if coords_input is not None:
+            with st.spinner("Running saved LSTM model..."):
+                px, py = predict_next_position(coords_input)
+            st.markdown(
+                f"""
+                <div class="pred-panel">
+                    <div class="metric-label">Predicted next position (normalized / meters)</div>
+                    <div class="pred-class">X = {px:.4f} ({px * 105:.1f} m) | Y = {py:.4f} ({py * 68:.1f} m)</div>
+                    <div class="metric-note">Based on last 10 frames on a 105m x 68m pitch</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        else:
+            st.info("Upload a tracking CSV or click 'Run on sample 10-frame sequence' to test the LSTM model.")
+
+    st.divider()
+    st.markdown('<div class="section-head">LSTM training diagnostics</div>', unsafe_allow_html=True)
     c1, c2 = st.columns([1.3, 1], gap="large")
     with c1:
         st.image(str(OUT_DIR / "lstm" / "lstm_trajectory_comparison.png"), use_container_width=True)
