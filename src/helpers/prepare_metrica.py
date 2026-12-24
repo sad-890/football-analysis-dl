@@ -1,11 +1,3 @@
-\
-\
-\
-\
-\
-\
-
-
 import csv
 import os
 from pathlib import Path
@@ -16,7 +8,6 @@ OUT_DIR = BASE_DIR / "processed_data" / "metrica"
 
 
 def clean_tracking_csv(raw_path: Path, out_path: Path, team_prefix: str) -> dict:
-
     with raw_path.open("r", encoding="utf-8", newline="") as f:
         reader = csv.reader(f)
         row0 = next(reader)
@@ -54,7 +45,6 @@ def clean_tracking_csv(raw_path: Path, out_path: Path, team_prefix: str) -> dict
 
 
 def clean_events_csv(raw_path: Path, out_path: Path) -> dict:
-
     out_path.parent.mkdir(parents=True, exist_ok=True)
     event_counts = {}
     row_count = 0
@@ -111,10 +101,6 @@ def clean_events_csv(raw_path: Path, out_path: Path) -> dict:
 def export_lstm_sample_trajectories(
     clean_tracking_path: Path, out_path: Path, max_frames: int = 25000
 ) -> dict:
-\
-\
-\
-
     rows_written = 0
     with clean_tracking_path.open("r", encoding="utf-8", newline="") as f, out_path.open(
         "w", encoding="utf-8", newline=""

@@ -1,8 +1,3 @@
-\
-\
-\
-
-
 import json
 from pathlib import Path
 
@@ -42,7 +37,6 @@ class PlayerTrajectoryLSTM(nn.Module):
 
 
 def build_sequences(df: pd.DataFrame, seq_len: int = 10, step: int = 5):
-
     xs, ys = [], []
     for _, grp in df.groupby("Player"):
         coords = grp.sort_values("Frame")[["X", "Y"]].to_numpy(dtype=np.float32)

@@ -1,8 +1,3 @@
-\
-\
-\
-
-
 import json
 from pathlib import Path
 
@@ -21,7 +16,6 @@ PITCH_WIDTH_M = 68.0
 
 
 def compute_player_distances(tracking_df: pd.DataFrame, team_prefix: str) -> pd.DataFrame:
-
     x_cols = [c for c in tracking_df.columns if c.startswith(f"{team_prefix}_") and c.endswith("_X")]
     records = []
 
@@ -55,7 +49,6 @@ def compute_player_distances(tracking_df: pd.DataFrame, team_prefix: str) -> pd.
 
 
 def draw_pitch(ax):
-
     ax.plot([0, 105, 105, 0, 0], [0, 0, 68, 68, 0], color="white", lw=1.5)
     ax.plot([52.5, 52.5], [0, 68], color="white", lw=1.2)
     center_circle = plt.Circle((52.5, 34), 9.15, color="white", fill=False, lw=1.2)

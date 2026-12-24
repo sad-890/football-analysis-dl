@@ -167,11 +167,10 @@ def load_reports():
 
 @st.cache_resource
 def load_cnn_model():
+    import torch
+    import torch.nn as nn
 
-import torch
-import torch.nn as nn
-
-class FootballSceneCNN(nn.Module):
+    class FootballSceneCNN(nn.Module):
         def __init__(self, num_classes: int = 3):
             super().__init__()
             self.features = nn.Sequential(
@@ -206,11 +205,10 @@ class FootballSceneCNN(nn.Module):
 
 @st.cache_resource
 def load_lstm_model():
+    import torch
+    import torch.nn as nn
 
-import torch
-import torch.nn as nn
-
-class PlayerTrajectoryLSTM(nn.Module):
+    class PlayerTrajectoryLSTM(nn.Module):
         def __init__(self, input_size: int = 2, hidden_size: int = 64, num_layers: int = 2):
             super().__init__()
             self.lstm = nn.LSTM(
@@ -234,8 +232,8 @@ class PlayerTrajectoryLSTM(nn.Module):
 
 
 def predict_next_position(coords_10x2):
-import numpy as np
-import torch
+    import numpy as np
+    import torch
 
     model = load_lstm_model()
     arr = np.asarray(coords_10x2, dtype=np.float32)[-10:]
@@ -246,8 +244,8 @@ import torch
 
 
 def predict_image(img: Image.Image):
-import torch
-from torchvision.transforms import v2
+    import torch
+    from torchvision.transforms import v2
 
     model, classes = load_cnn_model()
     transform = v2.Compose([

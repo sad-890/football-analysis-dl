@@ -1,18 +1,3 @@
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-\
-
-
 import csv
 import shutil
 from pathlib import Path
