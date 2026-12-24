@@ -1,0 +1,16 @@
+{
+  "device": "cuda",
+  "classes": [
+    "Normal",
+    "Pass",
+    "Shot"
+  ],
+  "train_size": 330,
+  "val_size": 70,
+  "test_size": 72,
+  "epochs": 12,
+  "final_train_acc": 0.9667,
+  "final_val_acc": 0.8286,
+  "test_acc": 0.7778,
+  "model_path": "C:\\Users\\saide\\OneDrive\\Desktop\\Deep Learning Project\\models\\cnn_scene_classifier.pth"
+}

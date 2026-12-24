@@ -1,0 +1,11 @@
+# Large raw & intermediate datasets (keep local, exclude from GitHub)
+sample-data/
+video_data/
+processed_data/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

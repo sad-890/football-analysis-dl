@@ -1,0 +1,16 @@
+{
+  "top_distance_player": {
+    "Player": "Home_Player8",
+    "Team": "Home",
+    "Distance_m": 11296.9,
+    "Distance_km": 11.3,
+    "Minutes": 96.7
+  },
+  "total_events": 1745,
+  "passes_total": 799,
+  "shots_total": 24,
+  "heatmaps_generated": [
+    "heatmap_Home_Player8.png",
+    "heatmap_Away_Player18.png"
+  ]
+}

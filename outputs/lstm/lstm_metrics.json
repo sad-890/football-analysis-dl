@@ -1,0 +1,10 @@
+{
+  "device": "cuda",
+  "total_sequences": 54978,
+  "seq_len": 10,
+  "epochs": 12,
+  "final_train_mse": 7e-05,
+  "final_test_mse": 3.7e-05,
+  "mean_error_meters": 0.6821,
+  "model_path": "C:\\Users\\saide\\OneDrive\\Desktop\\Deep Learning Project\\models\\lstm_trajectory_model.pth"
+}
