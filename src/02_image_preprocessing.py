@@ -14,3 +14,4 @@ def get_transforms(image_size: tuple[int, int] = (128, 128)):
 if __name__ == "__main__":
     tf = get_transforms()
     print("Image Preprocessing Transform Pipeline:\n", tf)
+
