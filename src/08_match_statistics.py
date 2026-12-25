@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -13,7 +12,6 @@ OUT_DIR = BASE_DIR / "outputs" / "statistics"
 
 PITCH_LENGTH_M = 105.0
 PITCH_WIDTH_M = 68.0
-
 
 def compute_player_distances(tracking_df: pd.DataFrame, team_prefix: str) -> pd.DataFrame:
     x_cols = [c for c in tracking_df.columns if c.startswith(f"{team_prefix}_") and c.endswith("_X")]
@@ -28,7 +26,6 @@ def compute_player_distances(tracking_df: pd.DataFrame, team_prefix: str) -> pd.
         dx = np.diff(x_m)
         dy = np.diff(y_m)
         step_dist = np.sqrt(dx**2 + dy**2)
-
 
         valid = (~np.isnan(step_dist)) & (step_dist < 1.5)
         total_m = float(np.sum(step_dist[valid]))
@@ -47,7 +44,6 @@ def compute_player_distances(tracking_df: pd.DataFrame, team_prefix: str) -> pd.
 
     return pd.DataFrame(records).sort_values("Distance_km", ascending=False)
 
-
 def draw_pitch(ax):
     ax.plot([0, 105, 105, 0, 0], [0, 0, 68, 68, 0], color="white", lw=1.5)
     ax.plot([52.5, 52.5], [0, 68], color="white", lw=1.2)
@@ -59,7 +55,6 @@ def draw_pitch(ax):
     ax.set_xlim(0, 105)
     ax.set_ylim(0, 68)
     ax.set_aspect("equal")
-
 
 def plot_player_heatmap(tracking_df: pd.DataFrame, player_col_prefix: str, out_path: Path):
     x_m = tracking_df[f"{player_col_prefix}_X"].dropna() * PITCH_LENGTH_M
@@ -79,7 +74,6 @@ def plot_player_heatmap(tracking_df: pd.DataFrame, player_col_prefix: str, out_p
     plt.savefig(out_path, dpi=150)
     plt.close()
 
-
 def main():
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     print("[Stats] Loading cleaned Game 1 tracking & events data...")
@@ -87,7 +81,6 @@ def main():
     home_df = pd.read_csv(METRICA_DIR / "game1_tracking_home_clean.csv")
     away_df = pd.read_csv(METRICA_DIR / "game1_tracking_away_clean.csv")
     events_df = pd.read_csv(METRICA_DIR / "game1_events_clean.csv")
-
 
     home_dist = compute_player_distances(home_df, "Home")
     away_dist = compute_player_distances(away_df, "Away")
@@ -108,12 +101,10 @@ def main():
     plt.savefig(OUT_DIR / "top10_distance_covered.png", dpi=150)
     plt.close()
 
-
     top_home_player = home_dist.iloc[0]["Player"]
     top_away_player = away_dist.iloc[0]["Player"]
     plot_player_heatmap(home_df, top_home_player, OUT_DIR / f"heatmap_{top_home_player}.png")
     plot_player_heatmap(away_df, top_away_player, OUT_DIR / f"heatmap_{top_away_player}.png")
-
 
     event_counts = events_df.groupby(["Team", "Type"]).size().unstack(fill_value=0)
     event_counts.to_csv(OUT_DIR / "game1_events_by_team.csv")
@@ -138,7 +129,6 @@ def main():
     }
     (OUT_DIR / "statistics_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     print(f"\n[Stats] Saved all statistics CSVs & plots to {OUT_DIR}")
-
 
 if __name__ == "__main__":
     main()
